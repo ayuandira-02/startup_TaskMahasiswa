@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--blue:#1a56db;--blue-light:#e8f0fe;--blue-mid:#3b82f6;
+--dark:#0f1629;--dark2:#1e2a45;--dark3:#2d3f62;
+--text:#0f1629;--text2:#4a5568;--text3:#718096;
+--white:#fff;--surface:#f8faff;--surface2:#eef2ff;
+--accent:#f59e0b;--green:#10b981;--red:#ef4444;--purple:#8b5cf6;
+--border:#e2e8f0;--radius:12px;--radius-lg:20px;
+}
+body{font-family:'Sora',sans-serif;background:var(--surface);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--blue);text-decoration:none}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#1a56db,#6366f1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;font-family:'JetBrains Mono',monospace}
+.nav-links{display:flex;gap:4px}
+.nav-link{padding:6px 12px;font-size:12px;font-weight:500;color:var(--text2);text-decoration:none;border-radius:6px;cursor:pointer;transition:all .2s;border:none;background:none}
+.nav-link:hover,.nav-link.active{background:var(--blue-light);color:var(--blue)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f1629 0%,#1e2a45 40%,#1a3a7a 100%);min-height:90vh;display:flex;align-items:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60L60 0M0 0l60 60' stroke='%231a56db' stroke-width='0.3' opacity='0.15'/%3E%3C/svg%3E")}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(26,86,219,0.2);border:1px solid rgba(26,86,219,0.4);color:#93c5fd;font-size:12px;font-weight:500;padding:6px 14px;border-radius:100px;margin-bottom:1.5rem;letter-spacing:.5px;text-transform:uppercase}
+.hero-badge-dot{width:6px;height:6px;background:#3b82f6;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-family:'DM Serif Display',serif;font-size:3.2rem;line-height:1.1;color:#fff;margin-bottom:1.5rem}
+h1 span{color:#60a5fa;font-style:italic}
+.hero-desc{color:#94a3b8;font-size:1rem;line-height:1.8;margin-bottom:2rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2rem}
+.tag{background:rgba(255,255,255,0.08);color:#cbd5e1;font-size:11px;padding:4px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.12)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.hero-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:1.2rem;text-align:center}
+.hero-stat-num{font-size:1.8rem;font-weight:700;color:#60a5fa;font-family:'DM Serif Display',serif}
+.hero-stat-label{font-size:11px;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.hero-visual{position:relative}
+.logo-display{background:linear-gradient(135deg,rgba(26,86,219,0.15),rgba(99,102,241,0.15));border:1px solid rgba(26,86,219,0.3);border-radius:var(--radius-lg);padding:3rem;text-align:center}
+.big-logo{width:100px;height:100px;background:linear-gradient(135deg,#1a56db,#6366f1);border-radius:24px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px;font-weight:700;font-family:'JetBrains Mono',monospace;margin:0 auto 1.5rem;box-shadow:0 20px 40px rgba(26,86,219,0.3)}
+.logo-name{font-family:'DM Serif Display',serif;font-size:2rem;color:#fff;margin-bottom:.5rem}
+.logo-tagline{color:#94a3b8;font-size:.9rem}
+.floating-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius);padding:1rem 1.25rem;margin-top:1rem;display:flex;align-items:center;gap:12px;backdrop-filter:blur(8px)}
+.fc-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.fc-text{font-size:13px;color:#cbd5e1;font-weight:500}
+.fc-sub{font-size:11px;color:#64748b;margin-top:2px}
+
+/* SECTIONS */
+.section{padding:5rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:.75rem}
+h2{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--dark);margin-bottom:.75rem}
+.section-desc{color:var(--text2);font-size:1rem;max-width:600px;margin:0 auto}
+.alt-bg{background:#fff}
+
+/* PROFILE TABLE */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.profile-table{width:100%;border-collapse:collapse;border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.profile-table th{background:var(--dark);color:#fff;padding:14px 18px;font-size:13px;font-weight:500;text-align:left;letter-spacing:.3px}
+.profile-table td{padding:12px 18px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top}
+.profile-table tr:last-child td{border-bottom:none}
+.profile-table tr:nth-child(even) td{background:#f8faff}
+.profile-table td:first-child{color:var(--text2);font-weight:500;width:45%;white-space:nowrap}
+.profile-table td:last-child{color:var(--text);font-weight:400}
+.profile-card{background:linear-gradient(135deg,var(--dark),var(--dark2));border-radius:var(--radius-lg);padding:2rem;color:#fff}
+.profile-logo{width:70px;height:70px;background:linear-gradient(135deg,#1a56db,#6366f1);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700;font-family:'JetBrains Mono',monospace;margin-bottom:1.25rem}
+.profile-company{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:.5rem}
+.profile-desc{color:#94a3b8;font-size:.9rem;line-height:1.7;margin-bottom:1.5rem}
+.pill-group{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(255,255,255,.1);color:#cbd5e1;font-size:11px;padding:4px 10px;border-radius:100px;border:1px solid rgba(255,255,255,.15)}
+
+/* ORG CHART */
+.org-container{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem;overflow-x:auto}
+.org-tree{display:flex;flex-direction:column;align-items:center;gap:0}
+.org-level{display:flex;justify-content:center;gap:1rem;position:relative;margin-bottom:2rem}
+.org-box{background:var(--dark);color:#fff;padding:.75rem 1.25rem;border-radius:10px;font-size:12px;font-weight:600;text-align:center;min-width:120px;position:relative;line-height:1.4;border:2px solid transparent}
+.org-box.ceo{background:linear-gradient(135deg,#1a56db,#6366f1);min-width:160px;font-size:14px;padding:1rem 1.5rem}
+.org-box.cto{background:var(--dark2)}
+.org-box.pm{background:#1e3a5f}
+.org-box.dev{background:#1a3a2a}
+.org-box.design{background:#3d1f5e}
+.org-box.mkt{background:#4a1f1f}
+.org-box.ops{background:#2a2a1f}
+.org-connector{width:2px;background:#d1d5db;height:30px;margin:0 auto}
+.org-horizontal{display:flex;align-items:center;justify-content:center;gap:0;position:relative}
+.org-horizontal::before{content:'';position:absolute;top:50%;left:15%;right:15%;height:2px;background:#d1d5db;z-index:0}
+.org-sub{display:flex;justify-content:center;align-items:flex-start;gap:.75rem}
+.org-sub-col{display:flex;flex-direction:column;align-items:center;gap:0}
+.org-sub-box{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.6rem 1rem;border-radius:8px;font-size:11px;font-weight:500;text-align:center;min-width:105px;margin-top:0}
+.org-role-badge{font-size:9px;opacity:.7;margin-top:2px;font-weight:400}
+.h-line{height:2px;background:#d1d5db;flex:1;max-width:40px}
+.v-line{width:2px;height:24px;background:#d1d5db;margin:0 auto}
+
+/* JOB TABLE */
+.job-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.job-table th{background:var(--dark);color:#fff;padding:12px 14px;text-align:left;font-weight:500;font-size:12px;letter-spacing:.3px}
+.job-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.job-table tr:nth-child(even) td{background:#f8faff}
+.job-table tr:last-child td{border-bottom:none}
+.job-badge{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;letter-spacing:.3px}
+.badge-dev{background:#d1fae5;color:#065f46}
+.badge-design{background:#ede9fe;color:#4c1d95}
+.badge-mkt{background:#fef3c7;color:#92400e}
+.badge-ops{background:#fee2e2;color:#7f1d1d}
+.badge-cs{background:#dbeafe;color:#1e3a8a}
+.badge-mgmt{background:#f3f4f6;color:#1f2937;border:1px solid #e5e7eb}
+
+/* LEADERSHIP */
+.leadership-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.leadership-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem}
+.lc-icon{font-size:2rem;margin-bottom:1rem}
+.lc-title{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--dark);margin-bottom:.75rem}
+.lc-text{font-size:13.5px;color:var(--text2);line-height:1.7}
+.pro-con-list{list-style:none;margin-top:1rem}
+.pro-con-list li{font-size:13px;color:var(--text2);padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:flex-start}
+.pro-con-list li:last-child{border-bottom:none}
+.pro-con-list li .ico{flex-shrink:0;margin-top:2px}
+.match-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:2rem}
+.match-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center}
+.match-icon{font-size:1.8rem;margin-bottom:.5rem}
+.match-label{font-size:11px;color:var(--text2);font-weight:600;letter-spacing:.3px}
+.match-score{font-size:1.2rem;font-weight:700;color:var(--blue);font-family:'JetBrains Mono',monospace}
+
+/* KPI */
+.kpi-table-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.kpi-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.kpi-table th{background:linear-gradient(135deg,var(--dark),var(--dark2));color:#fff;padding:13px 14px;text-align:left;font-weight:500;font-size:12px;letter-spacing:.3px}
+.kpi-table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.kpi-table tr:nth-child(even) td{background:#f8faff}
+.kpi-table tr:last-child td{border-bottom:none}
+.kpi-target{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--blue);font-size:12px}
+.kpi-div{font-weight:600;font-size:11px;padding:3px 10px;border-radius:100px;white-space:nowrap}
+
+/* EVAL */
+.eval-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.eval-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.eval-card h3{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.freq-list{list-style:none}
+.freq-list li{font-size:13px;color:var(--text2);padding:5px 0;display:flex;gap:8px;border-bottom:1px solid var(--border)}
+.freq-list li:last-child{border-bottom:none}
+.freq-label{font-weight:600;color:var(--dark);min-width:90px}
+.flow-steps{display:flex;flex-direction:column;gap:.75rem;margin-top:1rem}
+.flow-step{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;align-items:center;gap:10px}
+.step-num{width:26px;height:26px;background:var(--blue);color:#fff;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-text{font-size:12.5px;color:var(--text2)}
+
+/* REWARD */
+.reward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.reward-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;transition:box-shadow .2s}
+.reward-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.reward-icon{font-size:2rem;margin-bottom:1rem}
+.reward-title{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:.75rem}
+.reward-list{list-style:none}
+.reward-list li{font-size:13px;color:var(--text2);padding:4px 0;display:flex;gap:6px}
+.reward-list li::before{content:'→';color:var(--blue);font-weight:600;flex-shrink:0}
+.career-path{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.cp-step{background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:600;padding:6px 12px;border-radius:100px;white-space:nowrap}
+.cp-arrow{color:var(--blue);font-weight:700;font-size:16px}
+.training-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:1.5rem}
+.training-table th{background:var(--dark);color:#fff;padding:10px 14px;text-align:left;font-weight:500;font-size:12px}
+.training-table td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.training-table tr:nth-child(even) td{background:#f8faff}
+.training-table tr:last-child td{border-bottom:none}
+
+/* RECOMMENDATIONS */
+.rec-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:1.25rem}
+.rec-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start}
+.rec-num{width:44px;height:44px;background:linear-gradient(135deg,var(--blue),#6366f1);color:#fff;border-radius:10px;font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'DM Serif Display',serif}
+.rec-title{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:.5rem}
+.rec-body{font-size:13px;color:var(--text2);line-height:1.6}
+.rec-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}
+.rec-meta-item{font-size:11px;padding:3px 10px;border-radius:100px;border:1px solid var(--border);color:var(--text2)}
+
+/* CONCLUSION */
+.conclusion-card{background:linear-gradient(135deg,var(--dark),#1a3a7a);color:#fff;border-radius:var(--radius-lg);padding:3rem}
+.conclusion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+.conc-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.25rem}
+.conc-icon{font-size:1.5rem;margin-bottom:.5rem}
+.conc-label{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.25rem}
+.conc-value{font-size:13.5px;color:#e2e8f0;line-height:1.5}
+
+/* REFERENCES */
+.ref-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.ref-list li{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-size:12.5px;color:var(--text2);line-height:1.5}
+.ref-list li strong{color:var(--dark);font-weight:600}
+
+/* SLIDES */
+.slides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.slide-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s}
+.slide-card:hover{box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.slide-header{background:linear-gradient(135deg,var(--dark),var(--dark2));padding:1rem 1.25rem;display:flex;align-items:center;gap:10px}
+.slide-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:#64748b;font-weight:600}
+.slide-title{font-size:13px;font-weight:600;color:#fff}
+.slide-body{padding:1rem 1.25rem}
+.slide-points{list-style:none}
+.slide-points li{font-size:11.5px;color:var(--text2);padding:3px 0;display:flex;gap:6px;align-items:flex-start}
+.slide-points li::before{content:'•';color:var(--blue);font-weight:700;flex-shrink:0;margin-top:2px}
+
+/* PROMPTS */
+.prompt-box{background:var(--dark);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem}
+.prompt-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:#64748b;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem}
+.prompt-text{font-family:'JetBrains Mono',monospace;font-size:12px;color:#e2e8f0;line-height:1.8;white-space:pre-wrap}
+.prompt-title{font-size:15px;font-weight:600;color:#fff;margin-bottom:.5rem}
+
+/* FOOTER */
+footer{background:var(--dark);color:#64748b;text-align:center;padding:2rem;font-size:12px}
+
+/* SECTION TABS */
+.tab-bar{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.tab-btn{padding:8px 16px;font-size:12px;font-weight:500;color:var(--text2);border:1px solid var(--border);border-radius:100px;cursor:pointer;background:#fff;transition:all .2s}
+.tab-btn:hover,.tab-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* SMOOTH SCROLL */
+html{scroll-behavior:smooth}
+section{scroll-margin-top:70px}
+
+@media(max-width:768px){
+.hero-inner,.profile-grid,.leadership-grid,.eval-grid,.reward-grid,.slides-grid,.conclusion-grid,.ref-list{grid-template-columns:1fr}
+.match-grid{grid-template-columns:repeat(3,1fr)}
+h1{font-size:2.2rem}
+.org-level{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">
+      <div class="logo-icon">TM</div>
+      TaskMahasiswa
+    </a>
+    <div class="nav-links">
+      <button class="nav-link" onclick="scrollTo('profil')">Profil</button>
+      <button class="nav-link" onclick="scrollTo('organisasi')">Organisasi</button>
+      <button class="nav-link" onclick="scrollTo('kepemimpinan')">Kepemimpinan</button>
+      <button class="nav-link" onclick="scrollTo('kpi')">KPI</button>
+      <button class="nav-link" onclick="scrollTo('evaluasi')">Evaluasi</button>
+      <button class="nav-link" onclick="scrollTo('reward')">Reward</button>
+      <button class="nav-link" onclick="scrollTo('rekomendasi')">Rekomendasi</button>
+      <button class="nav-link" onclick="scrollTo('output')">Output</button>
+    </div>
+  </div>
+</nav>
+
+<section id="hero" class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Laporan Akademik — Kepemimpinan Startup</div>
+      <h1>Rancangan Sistem <span>Kepemimpinan</span> dan Manajemen Tim Startup</h1>
+      <p class="hero-desc">Studi kasus komprehensif pada startup berbasis sistem komputer: <strong style="color:#60a5fa">TaskMahasiswa</strong> — platform produktivitas digital untuk mahasiswa Indonesia.</p>
+      <div class="hero-tags">
+        <span class="tag">🎓 EdTech</span>
+        <span class="tag">💻 SaaS</span>
+        <span class="tag">📱 Mobile-First</span>
+        <span class="tag">🤖 AI-Powered</span>
+        <span class="tag">🇮🇩 Indonesia</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">23</div><div class="hero-stat-label">Anggota Tim</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">50K+</div><div class="hero-stat-label">Target User</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">5★</div><div class="hero-stat-label">Gaya Kepemimpinan</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="logo-display">
+        <div class="big-logo">TM</div>
+        <div class="logo-name">TaskMahasiswa</div>
+        <div class="logo-tagline">Kelola Studi, Raih Prestasi</div>
+        <div class="floating-card" style="margin-top:1.5rem">
+          <div class="fc-icon" style="background:rgba(16,185,129,0.15)">✅</div>
+          <div><div class="fc-text">Platform manajemen tugas & studi</div><div class="fc-sub">Terintegrasi AI · Kampus Indonesia</div></div>
+        </div>
+        <div class="floating-card" style="margin-top:.5rem">
+          <div class="fc-icon" style="background:rgba(245,158,11,0.15)">🏆</div>
+          <div><div class="fc-text">Gaya Kepemimpinan Transformasional</div><div class="fc-sub">Inovatif · Kolaboratif · Adaptif</div></div>
+        </div>
+        <div class="floating-card" style="margin-top:.5rem">
+          <div class="fc-icon" style="background:rgba(99,102,241,0.15)">📊</div>
+          <div><div class="fc-text">Seed Stage — Series A Ready</div><div class="fc-sub">Rp 2M+ ARR · Growth 40% MoM</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: PROFIL -->
+<section id="profil" class="section alt-bg">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">01 — Profil Startup</div>
+      <h2>Tentang TaskMahasiswa</h2>
+      <p class="section-desc">Platform produktivitas berbasis AI yang dirancang khusus untuk ekosistem pendidikan tinggi Indonesia.</p>
+    </div>
+    <div class="profile-grid">
+      <div>
+        <div class="profile-card">
+          <div class="profile-logo">TM</div>
+          <div class="profile-company">TaskMahasiswa</div>
+          <p class="profile-desc">Startup EdTech berbasis SaaS yang menghadirkan solusi manajemen tugas akademik, penjadwalan kuliah, kolaborasi kelompok, dan pemantauan progres studi berbasis kecerdasan buatan untuk mahasiswa Indonesia.</p>
+          <div class="pill-group">
+            <span class="pill">🎓 EdTech</span>
+            <span class="pill">🤖 AI</span>
+            <span class="pill">📱 Mobile</span>
+            <span class="pill">☁️ SaaS</span>
+            <span class="pill">🇮🇩 Lokal</span>
+          </div>
+          <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1)">
+            <div style="font-size:11px;color:#64748b;margin-bottom:.75rem;letter-spacing:.5px;text-transform:uppercase;font-weight:600">Makna Logo</div>
+            <p style="font-size:13px;color:#94a3b8;line-height:1.7">Huruf <strong style="color:#60a5fa">"TM"</strong> dalam persegi biru melambangkan <em>ketegasan dan keteraturan</em> dalam mengelola studi. Gradasi biru ke ungu merepresentasikan perjalanan dari <em>ilmu pengetahuan</em> menuju <em>kreativitas</em>. Sudut yang tegas mencerminkan komitmen pada kualitas dan profesionalisme.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <table class="profile-table">
+          <thead><tr><th colspan="2">📋 Ringkasan Profil Perusahaan</th></tr></thead>
+          <tbody>
+            <tr><td>Nama Startup</td><td><strong>TaskMahasiswa</strong></td></tr>
+            <tr><td>Bidang Usaha</td><td>Education Technology (EdTech) / SaaS</td></tr>
+            <tr><td>Produk Utama</td><td>Platform manajemen tugas, jadwal, dan kolaborasi akademik berbasis AI</td></tr>
+            <tr><td>Visi</td><td><em>"Menjadi platform produktivitas akademik #1 di Asia Tenggara pada 2030"</em></td></tr>
+            <tr><td>Misi</td><td>Memberdayakan mahasiswa Indonesia melalui teknologi cerdas untuk mencapai potensi akademik terbaik mereka</td></tr>
+            <tr><td>Core Values</td><td>🚀 Inovasi · 🤝 Kolaborasi · 🎯 Integritas · 📈 Pertumbuhan · 💙 Empati</td></tr>
+            <tr><td>Target Pasar</td><td>Mahasiswa S1–S3, Perguruan Tinggi Indonesia (600+ kampus)</td></tr>
+            <tr><td>Model Bisnis</td><td>Freemium SaaS + Institutional License (B2B2C)</td></tr>
+            <tr><td>Tahap Startup</td><td>🌱 Seed Stage (menuju Series A)</td></tr>
+            <tr><td>Jumlah Tim</td><td>23 orang (full-time & part-time)</td></tr>
+            <tr><td>Kantor</td><td>Makassar, Sulawesi Selatan (HQ) + Remote</td></tr>
+            <tr><td>Berdiri</td><td>2023</td></tr>
+            <tr><td>Tantangan Utama</td><td>Skalabilitas teknologi, retensi pengguna, & kompetisi dengan global tools</td></tr>
+          </tbody>
+        </table>
+        <div style="background:var(--blue-light);border-radius:var(--radius);padding:1.25rem;margin-top:1rem;border:1px solid #bfdbfe">
+          <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:.5rem">🎯 Proposisi Nilai Utama</div>
+          <p style="font-size:13px;color:#1e3a8a;line-height:1.6">TaskMahasiswa adalah satu-satunya platform yang mengintegrasikan manajemen tugas, analitik studi berbasis AI, dan kolaborasi tim dalam satu ekosistem yang didesain khusus untuk budaya akademik Indonesia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: ORGANISASI -->
+<section id="organisasi" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">02 — Struktur Organisasi</div>
+      <h2>Bagan & Uraian Jabatan</h2>
+      <p class="section-desc">Struktur organisasi flat-hierarchy yang adaptif untuk mendukung kecepatan dan inovasi startup.</p>
+    </div>
+
+    <!-- ORG CHART -->
+    <div class="org-container" style="margin-bottom:2rem">
+      <div style="text-align:center;margin-bottom:.5rem;font-size:12px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:.5px">Bagan Struktur Organisasi TaskMahasiswa</div>
+      <div class="org-tree">
+        <div class="org-level"><div class="org-box ceo">👑 Founder / CEO<div class="org-role-badge">Strategic Direction</div></div></div>
+        <div class="org-connector"></div>
+        <div class="org-level">
+          <div class="org-box cto">⚙️ CTO<div class="org-role-badge">Tech Lead</div></div>
+          <div style="width:40px"></div>
+          <div class="org-box pm">📦 Product Manager<div class="org-role-badge">Product Strategy</div></div>
+          <div style="width:40px"></div>
+          <div class="org-box mkt" style="background:#4a1f1f">📣 Marketing Lead<div class="org-role-badge">Growth</div></div>
+          <div style="width:40px"></div>
+          <div class="org-box ops" style="background:#2a2a1f">⚙️ Ops Manager<div class="org-role-badge">Operations</div></div>
+        </div>
+        <div class="org-connector"></div>
+        <div class="org-level" style="flex-wrap:wrap;gap:.75rem">
+          <div class="org-sub-col">
+            <div class="org-sub-box" style="background:#dbeafe;border-color:#93c5fd;color:#1e3a8a">💻 Front-End Dev<br><span class="org-role-badge">(2 orang)</span></div>
+          </div>
+          <div class="org-sub-col">
+            <div class="org-sub-box" style="background:#d1fae5;border-color:#6ee7b7;color:#065f46">🖥️ Back-End Dev<br><span class="org-role-badge">(3 orang)</span></div>
+          </div>
+          <div class="org-sub-col">
+            <div class="org-sub-box" style="background:#fef3c7;border-color:#fcd34d;color:#92400e">📱 Mobile Dev<br><span class="org-role-badge">(2 orang)</span></div>
+          </div>
+          <div class="org-sub-col">
+            <div class="org-sub-box" style="background:#ede9fe;border-color:#c4b5fd;color:#4c1d95">🎨 UI/UX Designer<br><span class="org-role-badge">(2 orang)</span></div>
+          </div>
+          <div class="org-sub-col">
+            <div class="org-sub-box" style="background:#fee2e2;border-color:#fca5a5;color:#7f1d1d">📊 Digital Marketing<br><span class="org-role-badge">(3 orang)</span></div>
+          </div>
+          <div class="org-sub-col">
+            <div class="org-sub-box" style="background:#fdf2f8;border-color:#f0abfc;color:#701a75">🎧 Customer Support<br><span class="org-role-badge">(3 orang)</span></div>
+          </div>
+          <div class="org-sub-col">
+            <div class="org-sub-box" style="background:#f0fdf4;border-color:#86efac;color:#14532d">📋 Operasional & Admin<br><span class="org-role-badge">(3 orang)</span></div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center">
+          <div style="font-size:11px;color:var(--text3)">Total: 23 anggota tim</div>
+          <div style="font-size:11px;color:var(--text3)">•</div>
+          <div style="font-size:11px;color:var(--text3)">Struktur: Flat Hierarchy</div>
+          <div style="font-size:11px;color:var(--text3)">•</div>
+          <div style="font-size:11px;color:var(--text3)">Model Kerja: Hybrid (On-site + Remote)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOB DESC TABLE -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden">
+      <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:14px;font-weight:600;color:var(--dark)">📋 Uraian Jabatan Lengkap</div>
+        <div style="font-size:12px;color:var(--text3)">10 Posisi · 23 SDM</div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="job-table">
+          <thead>
+            <tr>
+              <th style="min-width:130px">Jabatan</th>
+              <th style="min-width:200px">Tanggung Jawab Utama</th>
+              <th style="min-width:200px">Tugas Harian</th>
+              <th style="min-width:150px">Kualifikasi</th>
+              <th style="min-width:160px">Hubungan Kerja</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="job-badge badge-mgmt">Founder/CEO</span></td>
+              <td>Menentukan visi & arah strategis perusahaan, fundraising, dan representasi publik</td>
+              <td>Rapat stakeholder, review OKR, keputusan strategis, networking investor</td>
+              <td>Pengalaman 3+ tahun di startup/bisnis digital; leadership & business acumen</td>
+              <td>Semua divisi; Board of Directors; Investor</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-dev">CTO</span></td>
+              <td>Memimpin arsitektur teknis, roadmap teknologi, dan tim development</td>
+              <td>Code review, sprint planning, tech research, 1-on-1 dengan developer</td>
+              <td>S1 Informatika/TI, 5+ tahun pengalaman; menguasai sistem arsitektur & cloud</td>
+              <td>Developer team, Product Manager, CEO</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-mgmt">Product Manager</span></td>
+              <td>Mengelola roadmap produk, backlog, dan memastikan alignment fitur dengan kebutuhan pengguna</td>
+              <td>Grooming backlog, sprint review, user story writing, koordinasi tim</td>
+              <td>S1 IT/Bisnis, pengalaman product management, memahami UX & Agile/Scrum</td>
+              <td>CTO, UI/UX, Developer, Marketing</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-design">UI/UX Designer</span></td>
+              <td>Merancang antarmuka dan pengalaman pengguna yang intuitif dan menarik</td>
+              <td>Wireframing, prototyping, usability testing, design handoff ke developer</td>
+              <td>S1 Desain/DKV, portofolio UI/UX, menguasai Figma & Prototyping tools</td>
+              <td>Product Manager, Front-End Dev, CS</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-dev">Front-End Dev</span></td>
+              <td>Mengembangkan antarmuka web yang responsif dan performant</td>
+              <td>Coding fitur baru, bug fixing, code review, integrasi API</td>
+              <td>S1 Informatika, menguasai React/Vue.js, TypeScript, dan best practices CSS</td>
+              <td>UI/UX Designer, Back-End Dev, PM</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-dev">Back-End Dev</span></td>
+              <td>Membangun dan memelihara server, database, dan API platform</td>
+              <td>Pengembangan API, optimasi database, deployment, monitoring sistem</td>
+              <td>S1 Informatika, menguasai Node.js/Python, PostgreSQL, Docker & cloud services</td>
+              <td>Front-End Dev, Mobile Dev, CTO</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-dev">Mobile Developer</span></td>
+              <td>Mengembangkan aplikasi mobile Android & iOS yang performant</td>
+              <td>Feature development, testing, crash reporting, App Store optimization</td>
+              <td>S1 Informatika, menguasai Flutter/React Native, pengalaman publish ke store</td>
+              <td>UI/UX Designer, Back-End Dev, QA</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-mkt">Digital Marketing</span></td>
+              <td>Merencanakan dan mengeksekusi strategi pemasaran digital untuk pertumbuhan pengguna</td>
+              <td>Konten media sosial, iklan berbayar, SEO, analitik kampanye, influencer outreach</td>
+              <td>S1 Marketing/Komunikasi, menguasai Meta Ads, Google Ads, dan analytics</td>
+              <td>Content creator, Product, CS, CEO</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-cs">Customer Support</span></td>
+              <td>Memberikan layanan pelanggan berkualitas dan mengelola feedback pengguna</td>
+              <td>Menjawab tiket dukungan, onboarding pengguna baru, dokumentasi FAQ, bug reporting</td>
+              <td>D3/S1, kemampuan komunikasi tinggi, familiar dengan tools CS seperti Zendesk</td>
+              <td>Product Manager, Developer, Marketing</td>
+            </tr>
+            <tr>
+              <td><span class="job-badge badge-ops">Ops & Admin</span></td>
+              <td>Mengelola operasional harian, administrasi, keuangan, dan HR perusahaan</td>
+              <td>Penggajian, procurement, legal & compliance, reporting keuangan, rekrutmen</td>
+              <td>S1 Manajemen/Akuntansi, pengalaman administrasi bisnis, memahami regulasi startup</td>
+              <td>CEO, semua divisi, vendor, mitra</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: KEPEMIMPINAN -->
+<section id="kepemimpinan" class="section alt-bg">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">03 — Gaya Kepemimpinan</div>
+      <h2>Kepemimpinan Transformasional</h2>
+      <p class="section-desc">Gaya kepemimpinan yang mendorong inovasi, menginspirasi tim, dan menciptakan perubahan positif berkelanjutan.</p>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:2rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+        <div>
+          <div style="font-size:11px;color:var(--blue);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.75rem">Definisi & Karakteristik</div>
+          <p style="font-size:13.5px;color:var(--text2);line-height:1.8;margin-bottom:1rem">Kepemimpinan transformasional adalah pendekatan di mana pemimpin menginspirasi dan memotivasi anggota tim untuk melampaui ekspektasi diri mereka sendiri melalui visi bersama, nilai-nilai yang kuat, dan keteladanan (Bass & Riggio, 2006).</p>
+          <div style="font-size:13px;font-weight:600;color:var(--dark);margin-bottom:.5rem">4 Pilar Utama (4I):</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+            <div style="background:var(--surface);border-radius:8px;padding:.75rem;font-size:12.5px;color:var(--text2)"><strong style="color:var(--blue)">Idealized Influence</strong><br>Pemimpin sebagai role model</div>
+            <div style="background:var(--surface);border-radius:8px;padding:.75rem;font-size:12.5px;color:var(--text2)"><strong style="color:var(--blue)">Inspirational Motivation</strong><br>Komunikasi visi yang memikat</div>
+            <div style="background:var(--surface);border-radius:8px;padding:.75rem;font-size:12.5px;color:var(--text2)"><strong style="color:var(--blue)">Intellectual Stimulation</strong><br>Mendorong kreativitas & inovasi</div>
+            <div style="background:var(--surface);border-radius:8px;padding:.75rem;font-size:12.5px;color:var(--text2)"><strong style="color:var(--blue)">Individualized Consideration</strong><br>Perhatian personal kepada tim</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--blue);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.75rem">Alasan Pemilihan untuk TaskMahasiswa</div>
+          <p style="font-size:13.5px;color:var(--text2);line-height:1.8;margin-bottom:1rem">Gaya transformasional paling sesuai karena: (1) startup berada pada fase pertumbuhan yang membutuhkan inovasi tinggi, (2) tim berusia muda dan termotivasi oleh tujuan bermakna, (3) lingkungan EdTech yang kompetitif memerlukan adaptasi cepat, dan (4) budaya startup yang mengutamakan kreativitas dan kolaborasi.</p>
+          <div style="background:linear-gradient(135deg,#eff6ff,#f0fdf4);border-radius:8px;padding:1rem;border:1px solid #bfdbfe">
+            <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:.5rem">💡 Contoh Implementasi Nyata</div>
+            <ul style="list-style:none;font-size:12.5px;color:var(--text2);line-height:1.8">
+              <li>→ CEO mengadakan <em>Vision Town Hall</em> bulanan via video call</li>
+              <li>→ Weekly <em>"Innovation Friday"</em> untuk eksplorasi ide bebas</li>
+              <li>→ Program <em>mentoring 1-on-1</em> CEO dengan setiap lead divisi</li>
+              <li>→ <em>Recognition wall</em> digital untuk kontribusi terbaik</li>
+              <li>→ Karyawan dilibatkan dalam pengambilan keputusan strategis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="leadership-grid">
+      <div class="leadership-card">
+        <div class="lc-icon">✅</div>
+        <div class="lc-title">Kelebihan Kepemimpinan Transformasional</div>
+        <ul class="pro-con-list">
+          <li><span class="ico">🟢</span><span>Mendorong <strong>kreativitas dan inovasi</strong> yang esensial dalam pengembangan produk digital</span></li>
+          <li><span class="ico">🟢</span><span>Meningkatkan <strong>komitmen dan loyalitas</strong> karyawan melalui sense of purpose</span></li>
+          <li><span class="ico">🟢</span><span>Mempercepat <strong>adaptasi terhadap perubahan</strong> pasar yang dinamis</span></li>
+          <li><span class="ico">🟢</span><span>Membangun <strong>budaya kolaborasi kuat</strong> lintas divisi dan fungsi</span></li>
+          <li><span class="ico">🟢</span><span>Mendorong <strong>pengembangan diri</strong> dan pertumbuhan kompetensi tim secara organik</span></li>
+          <li><span class="ico">🟢</span><span>Meningkatkan <strong>kinerja organisasi</strong> secara keseluruhan jangka panjang</span></li>
+        </ul>
+      </div>
+      <div class="leadership-card">
+        <div class="lc-icon">⚠️</div>
+        <div class="lc-title">Kelemahan & Mitigasi</div>
+        <ul class="pro-con-list">
+          <li><span class="ico">🔴</span><span><strong>Burnout risiko tinggi</strong> akibat ekspektasi transformasi yang terus meningkat → mitigasi: batasan jam kerja & wellness program</span></li>
+          <li><span class="ico">🔴</span><span><strong>Ketergantungan pada figur pemimpin</strong> dapat menimbulkan kerentanan organisasi → mitigasi: distributed leadership</span></li>
+          <li><span class="ico">🔴</span><span><strong>Sulit diukur kinerjanya</strong> karena fokus pada dampak jangka panjang → mitigasi: OKR komprehensif</span></li>
+          <li><span class="ico">🔴</span><span><strong>Dapat mengabaikan detail operasional</strong> saat fokus pada visi besar → mitigasi: manajemen hibrida</span></li>
+          <li><span class="ico">🔴</span><span><strong>Waktu adaptasi lebih lama</strong> bagi karyawan baru → mitigasi: onboarding terstruktur 90 hari</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:2.5rem;margin-bottom:1.5rem">
+      <div class="section-num">Kesesuaian dengan Dimensi Startup</div>
+    </div>
+    <div class="match-grid">
+      <div class="match-card"><div class="match-icon">💡</div><div class="match-score">9.5</div><div class="match-label">Inovasi</div></div>
+      <div class="match-card"><div class="match-icon">⚡</div><div class="match-score">8.5</div><div class="match-label">Kecepatan Keputusan</div></div>
+      <div class="match-card"><div class="match-icon">🤝</div><div class="match-score">9.0</div><div class="match-label">Kolaborasi Tim</div></div>
+      <div class="match-card"><div class="match-icon">📈</div><div class="match-score">9.5</div><div class="match-label">Pengembangan SDM</div></div>
+      <div class="match-card"><div class="match-icon">🚀</div><div class="match-score">9.0</div><div class="match-label">Pertumbuhan Bisnis</div></div>
+    </div>
+    <div style="text-align:center;margin-top:.5rem;font-size:11px;color:var(--text3)">Skor kesesuaian 1–10 berdasarkan analisis teori Bass & Riggio (2006) dan konteks startup EdTech Indonesia</div>
+  </div>
+</section>
+
+<!-- SECTION 4: KPI -->
+<section id="kpi" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">04 — Key Performance Indicators</div>
+      <h2>Rancangan KPI per Divisi</h2>
+      <p class="section-desc">Indikator kinerja utama yang terukur, relevan, dan selaras dengan tujuan strategis startup.</p>
+    </div>
+
+    <div class="kpi-table-wrap">
+      <table class="kpi-table">
+        <thead>
+          <tr>
+            <th style="min-width:110px">Divisi</th>
+            <th style="min-width:160px">KPI</th>
+            <th style="min-width:120px">Target</th>
+            <th style="min-width:180px">Metode Pengukuran</th>
+            <th style="min-width:130px">Frekuensi Evaluasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="4"><span class="kpi-div" style="background:#dbeafe;color:#1e3a8a">💻 Developer</span></td>
+            <td>Sprint Completion Rate</td>
+            <td class="kpi-target">≥ 90%</td>
+            <td>Jira sprint report; story points selesai vs total</td>
+            <td>Per sprint (2 minggu)</td>
+          </tr>
+          <tr>
+            <td>Bug Resolution Rate</td>
+            <td class="kpi-target">≥ 95% dalam 48 jam</td>
+            <td>Bug tracker (Linear/Jira); severity tagging</td>
+            <td>Mingguan</td>
+          </tr>
+          <tr>
+            <td>Code Quality Score</td>
+            <td class="kpi-target">≥ 85/100</td>
+            <td>SonarQube / CodeClimate static analysis</td>
+            <td>Per pull request</td>
+          </tr>
+          <tr>
+            <td>System Uptime</td>
+            <td class="kpi-target">≥ 99.5%</td>
+            <td>UptimeRobot / AWS CloudWatch monitoring</td>
+            <td>Real-time + Bulanan</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><span class="kpi-div" style="background:#ede9fe;color:#4c1d95">🎨 UI/UX</span></td>
+            <td>User Satisfaction Score (CSAT)</td>
+            <td class="kpi-target">≥ 4.5 / 5.0</td>
+            <td>In-app survey post-interaction; Mixpanel</td>
+            <td>Bulanan</td>
+          </tr>
+          <tr>
+            <td>Design Completion Rate</td>
+            <td class="kpi-target">≥ 95%</td>
+            <td>Figma project tracking; milestone delivery</td>
+            <td>Per sprint</td>
+          </tr>
+          <tr>
+            <td>Usability Score (SUS)</td>
+            <td class="kpi-target">≥ 80 (Grade A)</td>
+            <td>System Usability Scale; moderated testing 10 user</td>
+            <td>Triwulanan</td>
+          </tr>
+          <tr>
+            <td rowspan="4"><span class="kpi-div" style="background:#fef3c7;color:#92400e">📣 Marketing</span></td>
+            <td>Leads Generated</td>
+            <td class="kpi-target">≥ 2.000/bulan</td>
+            <td>HubSpot CRM; Google Analytics 4 funnel</td>
+            <td>Bulanan</td>
+          </tr>
+          <tr>
+            <td>Conversion Rate (Free → Premium)</td>
+            <td class="kpi-target">≥ 8%</td>
+            <td>Dashboard internal; cohort analysis</td>
+            <td>Bulanan</td>
+          </tr>
+          <tr>
+            <td>Customer Acquisition Cost (CAC)</td>
+            <td class="kpi-target">≤ Rp 25.000</td>
+            <td>Total biaya marketing / jumlah pengguna baru</td>
+            <td>Bulanan</td>
+          </tr>
+          <tr>
+            <td>Engagement Rate (Sosmed)</td>
+            <td class="kpi-target">≥ 5%</td>
+            <td>Meta Insights / TikTok Analytics (interaksi / reach)</td>
+            <td>Mingguan</td>
+          </tr>
+          <tr>
+            <td rowspan="2"><span class="kpi-div" style="background:#f0fdf4;color:#14532d">⚙️ Operasional</span></td>
+            <td>SLA Compliance Rate</td>
+            <td class="kpi-target">≥ 98%</td>
+            <td>Audit internal; checklist SOP compliance</td>
+            <td>Bulanan</td>
+          </tr>
+          <tr>
+            <td>Efisiensi Proses (Process Cycle Time)</td>
+            <td class="kpi-target">Reduksi 20%/semester</td>
+            <td>Mapping BPM; waktu rata-rata per proses</td>
+            <td>Triwulanan</td>
+          </tr>
+          <tr>
+            <td rowspan="3"><span class="kpi-div" style="background:#fdf2f8;color:#701a75">🎧 Customer Support</span></td>
+            <td>First Response Time</td>
+            <td class="kpi-target">≤ 2 jam</td>
+            <td>Zendesk / Freshdesk timestamp tracking</td>
+            <td>Harian + Mingguan</td>
+          </tr>
+          <tr>
+            <td>Ticket Resolution Time</td>
+            <td class="kpi-target">≤ 24 jam (critical)</td>
+            <td>Helpdesk analytics; severity-based SLA</td>
+            <td>Mingguan</td>
+          </tr>
+          <tr>
+            <td>Customer Satisfaction (NPS)</td>
+            <td class="kpi-target">≥ 70 (Excellent)</td>
+            <td>Net Promoter Score survey pasca resolusi</td>
+            <td>Bulanan</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:var(--blue-light);border:1px solid #bfdbfe;border-radius:var(--radius);padding:1.25rem;margin-top:1rem">
+      <div style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:.5rem">📌 Mengapa KPI Ini Dipilih?</div>
+      <p style="font-size:13px;color:#1e3a8a;line-height:1.7">KPI dirancang mengikuti prinsip <strong>SMART</strong> (Specific, Measurable, Achievable, Relevant, Time-bound). Setiap indikator dipilih berdasarkan relevansinya terhadap tahap <em>Seed Stage</em> startup, fokus pada pertumbuhan pengguna dan kualitas produk, serta dapat dimonitor menggunakan tools yang sudah tersedia di ekosistem startup modern (Jira, Mixpanel, HubSpot, Zendesk).</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: EVALUASI -->
+<section id="evaluasi" class="section alt-bg">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">05 — Mekanisme Evaluasi Kinerja</div>
+      <h2>Sistem Evaluasi Komprehensif</h2>
+      <p class="section-desc">Pendekatan multi-level yang menggabungkan data kuantitatif KPI dengan penilaian kualitatif 360° untuk gambaran kinerja yang holistik.</p>
+    </div>
+
+    <div class="eval-grid" style="margin-bottom:2rem">
+      <div class="eval-card">
+        <h3><span style="background:#dbeafe;padding:4px 8px;border-radius:6px;font-size:12px">📅</span> Frekuensi Evaluasi</h3>
+        <ul class="freq-list">
+          <li><span class="freq-label">Harian</span><span>Stand-up meeting 15 menit (progress blocker); update Jira board</span></li>
+          <li><span class="freq-label">Mingguan</span><span>Sprint review & retrospective; review KPI per divisi; 1-on-1 lead</span></li>
+          <li><span class="freq-label">Bulanan</span><span>Dashboard KPI komprehensif; review OKR; evaluasi individu oleh manager</span></li>
+          <li><span class="freq-label">Triwulanan</span><span>Performance appraisal formal; 360° feedback; kalibrasi kompensasi</span></li>
+        </ul>
+      </div>
+      <div class="eval-card">
+        <h3><span style="background:#d1fae5;padding:4px 8px;border-radius:6px;font-size:12px">🔧</span> Metode Evaluasi</h3>
+        <ul class="freq-list">
+          <li><span class="freq-label">KPI</span><span>Pengukuran kuantitatif vs target; heatmap pencapaian per divisi</span></li>
+          <li><span class="freq-label">OKR</span><span>Objectives & Key Results triwulanan; alignment dari company ke individu</span></li>
+          <li><span class="freq-label">Perf. Review</span><span>Penilaian kompetensi + output oleh manager langsung; form terstruktur</span></li>
+          <li><span class="freq-label">360° Feedback</span><span>Peer review, subordinate feedback, self-assessment; anonimisasi data</span></li>
+        </ul>
+      </div>
+      <div class="eval-card">
+        <h3><span style="background:#fef3c7;padding:4px 8px;border-radius:6px;font-size:12px">📊</span> Alur Monitoring</h3>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="step-num">1</div><div class="step-text"><strong>Pengumpulan Data</strong> — Tools otomatis (Jira, Mixpanel, Zendesk) mengumpulkan data real-time</div></div>
+          <div class="flow-step"><div class="step-num">2</div><div class="step-text"><strong>Aggregasi & Visualisasi</strong> — Dashboard Looker Studio/Metabase menampilkan KPI terupdate</div></div>
+          <div class="flow-step"><div class="step-num">3</div><div class="step-text"><strong>Analisis Deviation</strong> — Tim manager mengidentifikasi gap vs target dan akar masalah</div></div>
+          <div class="flow-step"><div class="step-num">4</div><div class="step-text"><strong>Evaluasi & Keputusan</strong> — Rapat evaluasi formal dengan action items tertulis</div></div>
+          <div class="flow-step"><div class="step-num">5</div><div class="step-text"><strong>Implementasi Perbaikan</strong> — Coaching, training, atau restrukturisasi proses sesuai temuan</div></div>
+        </div>
+      </div>
+      <div class="eval-card">
+        <h3><span style="background:#ede9fe;padding:4px 8px;border-radius:6px;font-size:12px">📝</span> Mekanisme Pelaporan & Tindakan</h3>
+        <ul class="freq-list">
+          <li><span class="freq-label">Laporan Harian</span><span>Slack update otomatis dari bot integrasi Jira</span></li>
+          <li><span class="freq-label">Laporan Mingguan</span><span>Weekly digest PDF dikirim ke semua manager via email</span></li>
+          <li><span class="freq-label">Dashboard Real-time</span><span>Looker Studio dengan akses role-based untuk semua tim</span></li>
+          <li><span class="freq-label">Jika Target Meleset</span><span>PIP (Performance Improvement Plan) 30/60/90 hari; coaching intensif; mentoring; atau redistributi beban kerja</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: REWARD -->
+<section id="reward" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">06 — Sistem Reward & Motivasi</div>
+      <h2>Program Penghargaan Karyawan</h2>
+      <p class="section-desc">Sistem reward komprehensif yang menggabungkan insentif finansial, pengakuan, dan pengembangan karier untuk memaksimalkan motivasi tim.</p>
+    </div>
+
+    <div class="reward-grid" style="margin-bottom:2rem">
+      <div class="reward-card">
+        <div class="reward-icon">💰</div>
+        <div class="reward-title">Reward Finansial</div>
+        <ul class="reward-list">
+          <li>Bonus kinerja kuartalan (5–15% gaji) berdasarkan pencapaian KPI</li>
+          <li>Project bonus untuk deliverable yang selesai lebih awal dari deadline</li>
+          <li>Profit sharing tahunan (5% net profit dibagi proporsional)</li>
+          <li>Insentif khusus: bug bounty internal Rp 50K–500K</li>
+          <li>Referral bonus Rp 500K untuk rekrutmen karyawan baru</li>
+          <li>Tunjangan sertifikasi & pelatihan hingga Rp 3 juta/tahun</li>
+        </ul>
+      </div>
+      <div class="reward-card">
+        <div class="reward-icon">🏆</div>
+        <div class="reward-title">Reward Non-Finansial</div>
+        <ul class="reward-list">
+          <li>Employee of the Month — pengakuan publik di Slack & media sosial</li>
+          <li>Sertifikat penghargaan digital & fisik dengan tanda tangan CEO</li>
+          <li>Flexible working hours (core hours 10.00–15.00 WIB)</li>
+          <li>Work from Anywhere policy (10 hari/bulan)</li>
+          <li>Extra leave 1 hari untuk pencapaian KPI 3 bulan berturut-turut</li>
+          <li>Akses premium tools: Figma Pro, Notion, GitHub Copilot</li>
+        </ul>
+      </div>
+      <div class="reward-card">
+        <div class="reward-icon">📈</div>
+        <div class="reward-title">Pengembangan Karier</div>
+        <ul class="reward-list">
+          <li>Career path yang jelas dan transparan (Junior → Senior → Lead → Director)</li>
+          <li>Promosi jabatan setiap 12–18 bulan untuk performer konsisten</li>
+          <li>Talent management: identifikasi high-potential setiap kuartal</li>
+          <li>Budget L&D Rp 5 juta/orang/tahun untuk kursus & konferensi</li>
+          <li>Program internal mentoring: setiap karyawan baru mendapat mentor 3 bulan</li>
+        </ul>
+        <div style="margin-top:1rem">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:.5rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px">Career Path Teknis</div>
+          <div class="career-path">
+            <span class="cp-step">Junior Dev</span><span class="cp-arrow">→</span>
+            <span class="cp-step">Dev</span><span class="cp-arrow">→</span>
+            <span class="cp-step">Senior Dev</span><span class="cp-arrow">→</span>
+            <span class="cp-step">Tech Lead</span><span class="cp-arrow">→</span>
+            <span class="cp-step">CTO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:2rem">
+      <div style="font-size:14px;font-weight:600;color:var(--dark);margin-bottom:1rem">🎓 Program Pelatihan Tahunan</div>
+      <table class="training-table">
+        <thead><tr><th>Kuartal</th><th>Program Pelatihan</th><th>Peserta</th><th>Durasi</th><th>Platform</th></tr></thead>
+        <tbody>
+          <tr><td>Q1</td><td>Agile & Scrum Certification, Product Thinking</td><td>Semua tim</td><td>2 hari</td><td>Scrum.org / Internal</td></tr>
+          <tr><td>Q1</td><td>Advanced React & TypeScript Bootcamp</td><td>Developer</td><td>5 hari</td><td>Udemy for Business</td></tr>
+          <tr><td>Q2</td><td>UI/UX Research Methods & Figma Advanced</td><td>UI/UX, PM</td><td>3 hari</td><td>Interaction Design Foundation</td></tr>
+          <tr><td>Q2</td><td>Digital Marketing & Growth Hacking</td><td>Marketing, CEO</td><td>2 hari</td><td>GrowthTribe / Coursera</td></tr>
+          <tr><td>Q3</td><td>Leadership & Communication Workshop</td><td>Lead & Manager</td><td>1 hari</td><td>Internal Trainer</td></tr>
+          <tr><td>Q3</td><td>Cloud Architecture (AWS/GCP) Certification Prep</td><td>Back-End, CTO</td><td>4 minggu</td><td>A Cloud Guru</td></tr>
+          <tr><td>Q4</td><td>Customer Success & Empathy Training</td><td>CS, Marketing</td><td>2 hari</td><td>HubSpot Academy</td></tr>
+          <tr><td>Q4</td><td>Annual Innovation Day + Internal Hackathon</td><td>Semua tim</td><td>1-2 hari</td><td>Kantor HQ Makassar</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem">
+      <div style="font-size:14px;font-weight:600;color:var(--dark);margin-bottom:1rem">🤝 Strategi Employee Engagement</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem">
+        <div style="text-align:center;padding:1rem;background:var(--surface);border-radius:var(--radius)">
+          <div style="font-size:1.5rem;margin-bottom:.5rem">🏕️</div>
+          <div style="font-size:12px;font-weight:600;color:var(--dark)">Team Building</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:.25rem">Quarterly offsite & outdoor activities</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--surface);border-radius:var(--radius)">
+          <div style="font-size:1.5rem;margin-bottom:.5rem">🎉</div>
+          <div style="font-size:12px;font-weight:600;color:var(--dark)">Gathering</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:.25rem">Monthly virtual hangout & annual gathering</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--surface);border-radius:var(--radius)">
+          <div style="font-size:1.5rem;margin-bottom:.5rem">💡</div>
+          <div style="font-size:12px;font-weight:600;color:var(--dark)">Innovation Day</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:.25rem">Semesteran: 1 hari bebas bereksperimen</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--surface);border-radius:var(--radius)">
+          <div style="font-size:1.5rem;margin-bottom:.5rem">⚡</div>
+          <div style="font-size:12px;font-weight:600;color:var(--dark)">Hackathon</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:.25rem">Internal hackathon tahunan dengan hadiah menarik</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--surface);border-radius:var(--radius)">
+          <div style="font-size:1.5rem;margin-bottom:.5rem">📚</div>
+          <div style="font-size:12px;font-weight:600;color:var(--dark)">Knowledge Share</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:.25rem">Bi-weekly tech talk & sharing session</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: REKOMENDASI -->
+<section id="rekomendasi" class="section alt-bg">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">07 — Rekomendasi Produktivitas</div>
+      <h2>Strategi Peningkatan Produktivitas Tim</h2>
+      <p class="section-desc">Tujuh rekomendasi berbasis praktik terbaik industri untuk mengakselerasi pertumbuhan TaskMahasiswa.</p>
+    </div>
+
+    <div class="rec-grid">
+      <div class="rec-card">
+        <div class="rec-num">1</div>
+        <div>
+          <div class="rec-title">Implementasi Agile Scrum Secara Penuh</div>
+          <div class="rec-body"><strong>Tujuan:</strong> Meningkatkan kecepatan delivery fitur dan responsivitas terhadap perubahan kebutuhan pengguna.<br><br><strong>Implementasi:</strong> Adopt Scrum framework lengkap — sprint 2 minggu, daily standup, sprint planning, review, dan retrospective. Gunakan Jira/Linear sebagai board utama.<br><br><strong>Manfaat:</strong> Peningkatan sprint completion rate 25–30%, transparansi progres, dan pengurangan bugs ke produksi.<br><br><strong>Risiko & Mitigasi:</strong> Resistensi adopsi awal → mitigasi dengan pelatihan Scrum 2 hari dan sertifikasi CSM untuk Scrum Master.</div>
+          <div class="rec-meta">
+            <span class="rec-meta-item">⏱️ Implementasi: 1–2 bulan</span>
+            <span class="rec-meta-item">💰 Biaya: Rendah</span>
+            <span class="rec-meta-item">📈 Impact: Tinggi</span>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-num">2</div>
+        <div>
+          <div class="rec-title">Penggunaan Tools Kolaborasi Digital Terintegrasi</div>
+          <div class="rec-body"><strong>Tujuan:</strong> Mempercepat komunikasi, mengurangi miskomunikasi, dan meningkatkan visibilitas progres seluruh tim.<br><br><strong>Implementasi:</strong> Stack tools terstandarisasi: Slack (komunikasi), Notion (dokumentasi), Figma (design), Jira (project), Loom (video async), Google Workspace (files). Buat guideline penggunaan.<br><br><strong>Manfaat:</strong> Pengurangan rapat tidak perlu 40%, dokumentasi terpusat, onboarding karyawan baru lebih cepat.<br><br><strong>Risiko & Mitigasi:</strong> Tool fatigue → mitigasi dengan stack yang sederhana dan pelatihan penggunaan terpadu.</div>
+          <div class="rec-meta">
+            <span class="rec-meta-item">⏱️ Implementasi: 2–4 minggu</span>
+            <span class="rec-meta-item">💰 Biaya: Sedang (Rp 5–10 juta/bulan)</span>
+            <span class="rec-meta-item">📈 Impact: Tinggi</span>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-num">3</div>
+        <div>
+          <div class="rec-title">Program Mentoring Internal Terstruktur</div>
+          <div class="rec-body"><strong>Tujuan:</strong> Mempercepat pengembangan kompetensi junior, memperkuat transfer pengetahuan, dan meningkatkan retensi karyawan.<br><br><strong>Implementasi:</strong> Pasangkan setiap karyawan baru (mentee) dengan senior (mentor) selama 90 hari pertama. Jadwalkan sesi mentoring 1x/minggu. Sediakan template check-in dan milestone development.<br><br><strong>Manfaat:</strong> Pengurangan waktu ramp-up 40%, peningkatan employee satisfaction score, dan reduced turnover.<br><br><strong>Risiko & Mitigasi:</strong> Mentor kelebihan beban → mitigasi dengan maksimal 2 mentee per mentor dan insentif finansial bagi mentor.</div>
+          <div class="rec-meta">
+            <span class="rec-meta-item">⏱️ Implementasi: 1 bulan setup</span>
+            <span class="rec-meta-item">💰 Biaya: Rendah</span>
+            <span class="rec-meta-item">📈 Impact: Tinggi jangka panjang</span>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-num">4</div>
+        <div>
+          <div class="rec-title">Knowledge Management System (KMS)</div>
+          <div class="rec-body"><strong>Tujuan:</strong> Menghindari knowledge loss saat turnover dan memastikan dokumentasi proses yang komprehensif.<br><br><strong>Implementasi:</strong> Bangun wiki internal di Notion: SOP semua divisi, runbook teknis, onboarding guide, meeting notes, dan decision log. Assign Knowledge Owner per divisi. Review dan update setiap kuartal.<br><br><strong>Manfaat:</strong> Pengurangan ketergantungan pada individu spesifik, onboarding lebih cepat, dan peningkatan konsistensi output.<br><br><strong>Risiko & Mitigasi:</strong> Dokumentasi tidak diupdate → mitigasi dengan KPI khusus "documentation score" dan rotasi tugas update.</div>
+          <div class="rec-meta">
+            <span class="rec-meta-item">⏱️ Implementasi: 2–3 bulan</span>
+            <span class="rec-meta-item">💰 Biaya: Rendah</span>
+            <span class="rec-meta-item">📈 Impact: Sedang–Tinggi</span>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-num">5</div>
+        <div>
+          <div class="rec-title">Budaya Inovasi Berkelanjutan</div>
+          <div class="rec-body"><strong>Tujuan:</strong> Memastikan pipeline ide segar yang kontinu untuk diferensiasi produk dan daya saing jangka panjang.<br><br><strong>Implementasi:</strong> Luncurkan "Innovation Lab" — channel Slack khusus ide, sesi Innovation Friday 2x/bulan, hackathon internal tahunan, dan mekanisme voting ide oleh seluruh tim. Ide terpilih mendapat resources untuk di-prototype.<br><br><strong>Manfaat:</strong> Peningkatan engagement tim, pipeline fitur organik dari internal, dan kultur ownership yang kuat.<br><br><strong>Risiko & Mitigasi:</strong> Ide tidak pernah diimplementasi → mitigasi dengan komitmen CEO untuk review dan memilih minimal 2 ide per kuartal untuk dikembangkan.</div>
+          <div class="rec-meta">
+            <span class="rec-meta-item">⏱️ Implementasi: Ongoing</span>
+            <span class="rec-meta-item">💰 Biaya: Rendah</span>
+            <span class="rec-meta-item">📈 Impact: Sangat Tinggi</span>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-num">6</div>
+        <div>
+          <div class="rec-title">Pelatihan Kompetensi Digital Terstruktur</div>
+          <div class="rec-body"><strong>Tujuan:</strong> Memastikan seluruh tim memiliki kompetensi digital terkini yang relevan dengan kebutuhan bisnis.<br><br><strong>Implementasi:</strong> Individual Development Plan (IDP) per karyawan; budget L&D Rp 5 juta/tahun; akses Udemy for Business, Coursera, dan Dicoding Enterprise. Tracking sertifikasi dalam performance profile.<br><br><strong>Manfaat:</strong> Peningkatan kualitas output, employee engagement tinggi, dan daya tarik sebagai employer bagi talenta muda.<br><br><strong>Risiko & Mitigasi:</strong> Karyawan mengambil pelatihan yang tidak relevan → mitigasi dengan persetujuan manager dan alignment dengan career path.</div>
+          <div class="rec-meta">
+            <span class="rec-meta-item">⏱️ Implementasi: Kuartalan</span>
+            <span class="rec-meta-item">💰 Biaya: Rp 5 juta/orang/tahun</span>
+            <span class="rec-meta-item">📈 Impact: Tinggi</span>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-num">7</div>
+        <div>
+          <div class="rec-title">Otomatisasi Proses Bisnis (BPA)</div>
+          <div class="rec-body"><strong>Tujuan:</strong> Mengurangi pekerjaan repetitif, meningkatkan efisiensi operasional, dan membebaskan tim untuk pekerjaan bernilai tinggi.<br><br><strong>Implementasi:</strong> Implementasi Zapier/Make.com untuk automasi alur kerja: onboarding checklist otomatis, laporan KPI mingguan, notifikasi bug ke channel Slack, invoice generation, dan follow-up email pelanggan. Gunakan GitHub Actions untuk CI/CD pipeline.<br><br><strong>Manfaat:</strong> Penghematan 10–15 jam kerja tim per minggu, pengurangan human error, dan skalabilitas proses tanpa tambah SDM.<br><br><strong>Risiko & Mitigasi:</strong> Kegagalan sistem automasi → mitigasi dengan monitoring alert dan fallback manual yang terdokumentasi.</div>
+          <div class="rec-meta">
+            <span class="rec-meta-item">⏱️ Implementasi: 2–3 bulan</span>
+            <span class="rec-meta-item">💰 Biaya: Rp 500–2 juta/bulan</span>
+            <span class="rec-meta-item">📈 Impact: Tinggi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: KESIMPULAN -->
+<section id="kesimpulan" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">08 — Kesimpulan</div>
+      <h2>Ringkasan & Simpulan Strategis</h2>
+    </div>
+    <div class="conclusion-card">
+      <p style="font-size:1rem;color:#cbd5e1;line-height:1.8;max-width:800px">
+        TaskMahasiswa, sebagai startup EdTech berbasis sistem komputer yang berada pada tahap Seed Stage, membutuhkan sistem kepemimpinan dan manajemen tim yang adaptif, inovatif, dan berorientasi pada pertumbuhan. Laporan ini telah merancang kerangka komprehensif yang mencakup profil, struktur organisasi, kepemimpinan, KPI, evaluasi, dan reward untuk mendukung pertumbuhan tersebut.
+      </p>
+      <div class="conclusion-grid">
+        <div class="conc-item">
+          <div class="conc-icon">🎯</div>
+          <div class="conc-label">Gaya Kepemimpinan</div>
+          <div class="conc-value">Transformasional dipilih karena mendorong inovasi, kolaborasi, dan motivasi intrinsik tim muda yang dinamis</div>
+        </div>
+        <div class="conc-item">
+          <div class="conc-icon">🏗️</div>
+          <div class="conc-label">Struktur Organisasi</div>
+          <div class="conc-value">Flat hierarchy dengan 10 posisi kunci memungkinkan komunikasi cepat dan pengambilan keputusan yang efisien</div>
+        </div>
+        <div class="conc-item">
+          <div class="conc-icon">📊</div>
+          <div class="conc-label">KPI & Evaluasi</div>
+          <div class="conc-value">14 KPI SMART lintas 5 divisi, dievaluasi harian hingga triwulanan dengan metode KPI + OKR + 360°</div>
+        </div>
+        <div class="conc-item">
+          <div class="conc-icon">🏆</div>
+          <div class="conc-label">Sistem Reward</div>
+          <div class="conc-value">Kombinasi finansial + non-finansial + pengembangan karier terbukti meningkatkan retensi dan produktivitas tim</div>
+        </div>
+        <div class="conc-item">
+          <div class="conc-icon">🚀</div>
+          <div class="conc-label">Rekomendasi</div>
+          <div class="conc-value">7 strategi implementasi Agile, tools digital, mentoring, KMS, inovasi, pelatihan, dan otomatisasi untuk pertumbuhan berkelanjutan</div>
+        </div>
+        <div class="conc-item">
+          <div class="conc-icon">🌏</div>
+          <div class="conc-label">Target 2027</div>
+          <div class="conc-value">Series A funding, 500K pengguna aktif, ekspansi ke 5 negara ASEAN, dengan tim 50+ orang</div>
+        </div>
+      </div>
+      <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#64748b;font-style:italic">
+        "Startup yang berhasil bukan yang memiliki teknologi terbaik, melainkan yang memiliki tim terbaik yang dipimpin dengan visi yang jelas." — Bass & Avolio (1994)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION OUTPUT: SLIDES + PROMPTS -->
+<section id="output" class="section alt-bg">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">Output Tambahan</div>
+      <h2>Slide Presentasi & Prompt AI</h2>
+      <p class="section-desc">Materi pendukung presentasi 10 menit dan prompt untuk generasi aset visual profesional.</p>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--dark);margin-bottom:1.25rem">🖥️ Isi Slide Presentasi (12 Slide · 10 Menit)</div>
+    <div class="slides-grid" style="margin-bottom:2.5rem">
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">01</span><div class="slide-title">Cover Slide</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Logo & nama startup: TaskMahasiswa</li><li>Judul laporan lengkap</li><li>Nama tim penyusun & NIM</li><li>Mata kuliah & institusi</li><li>Tanggal presentasi</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">02</span><div class="slide-title">Profil Startup</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Logo + makna simbolik</li><li>Bidang usaha & produk utama</li><li>Tahap startup (Seed Stage)</li><li>Target market & model bisnis</li><li>Highlight: 23 tim, Makassar</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">03</span><div class="slide-title">Visi, Misi & Values</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Visi 2030: #1 EdTech ASEAN</li><li>3 misi utama dalam poin singkat</li><li>5 core values dengan ikon</li><li>Tantangan yang dihadapi startup</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">04</span><div class="slide-title">Struktur Organisasi</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Bagan org visual (infografis)</li><li>10 posisi kunci dengan jumlah SDM</li><li>Model flat hierarchy</li><li>Hubungan antar divisi</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">05</span><div class="slide-title">Gaya Kepemimpinan</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Pilihan: Transformasional</li><li>4I Framework (visual diagram)</li><li>5 kelebihan utama</li><li>Alasan pemilihan & relevansi</li><li>Contoh implementasi nyata</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">06</span><div class="slide-title">KPI per Divisi</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Tabel KPI Developer (4 indikator)</li><li>KPI UI/UX, Marketing, Ops, CS</li><li>Target spesifik & terukur</li><li>Tools pengukuran per KPI</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">07</span><div class="slide-title">Sistem Evaluasi Kinerja</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Frekuensi: harian–triwulanan</li><li>4 metode: KPI, OKR, PR, 360°</li><li>Diagram alur monitoring</li><li>Mekanisme PIP & perbaikan</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">08</span><div class="slide-title">Reward & Motivasi</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Reward finansial (tabel)</li><li>Reward non-finansial</li><li>Career path visual</li><li>Program pelatihan tahunan Q1–Q4</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">09</span><div class="slide-title">Employee Engagement</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>5 program engagement (visual)</li><li>Team building & hackathon</li><li>Innovation Day concept</li><li>Knowledge sharing schedule</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">10</span><div class="slide-title">7 Rekomendasi Strategis</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Agile Scrum implementation</li><li>Digital collaboration stack</li><li>Mentoring & KMS program</li><li>Innovation culture & BPA</li><li>Matrix: impact vs effort</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">11</span><div class="slide-title">Kesimpulan</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Ringkasan 6 poin utama</li><li>Target pertumbuhan 2027</li><li>Impact proyeksi sistem manajemen</li><li>Closing quote akademik</li></ul></div>
+      </div>
+      <div class="slide-card">
+        <div class="slide-header"><span class="slide-num">12</span><div class="slide-title">Tanya Jawab</div></div>
+        <div class="slide-body"><ul class="slide-points"><li>Slide Q&A dengan desain simpel</li><li>Referensi & daftar pustaka</li><li>Kontak & informasi tim</li><li>Terima kasih</li></ul></div>
+      </div>
+    </div>
+
+    <!-- PROMPTS -->
+    <div style="font-size:14px;font-weight:600;color:var(--dark);margin-bottom:1.25rem">🤖 Prompt AI untuk Aset Visual</div>
+    <div class="prompt-box">
+      <div class="prompt-label">Prompt A — Bagan Organisasi</div>
+      <div class="prompt-title" style="margin-bottom:.75rem">Bagan Organisasi Profesional TaskMahasiswa</div>
+      <div class="prompt-text">Create a professional organizational chart for a tech startup named "TaskMahasiswa" in a modern infographic style. Design specifications: blue and white color palette with gradient accents (#1a56db to #6366f1), clean flat design with minimal shadows, modern sans-serif typography (Sora or Inter), high resolution 3000x2000px PNG format. Structure: CEO/Founder at top center in gradient blue box, second tier: CTO, Product Manager, Marketing Lead, Operations Manager connected by clean lines, third tier: 2 Front-End Developers, 3 Back-End Developers, 2 Mobile Developers (under CTO), 2 UI/UX Designers (under PM), 3 Digital Marketing Specialists (under Marketing), 3 Customer Support, 3 Operations & Admin. Use rounded rectangles for each box, role name bold and department name in smaller text, connecting lines in light gray, company logo placeholder at top. Style: corporate-modern, startup aesthetic, clean and professional, suitable for academic presentation.</div>
+    </div>
+    <div class="prompt-box">
+      <div class="prompt-label">Prompt B — Ilustrasi Tim Startup</div>
+      <div class="prompt-title" style="margin-bottom:.75rem">Tim Startup TaskMahasiswa Bekerja Kolaboratif</div>
+      <div class="prompt-text">Realistic corporate photography style illustration of a diverse tech startup team working collaboratively in a modern open-plan office in Makassar, Indonesia. Scene: 6-8 young Indonesian professionals (mixed gender, early 20s-30s) gathered around a large monitor displaying a colorful analytics dashboard and app wireframes. Setting details: modern co-working space with floor-to-ceiling windows showing city skyline, warm natural lighting, plants, whiteboards with sticky notes and brainstorming diagrams, several MacBooks and tablets open. Activities: one person presenting data on screen, others actively discussing with notebooks, one writing on whiteboard, collaborative and energetic atmosphere. Style: high resolution 4K, photorealistic, warm professional color grading, shallow depth of field, corporate editorial photography, no text overlays, Indonesian startup culture aesthetic.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENSI -->
+<section class="section" style="background:#fff">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">Daftar Pustaka</div>
+      <h2>Referensi Akademik & Profesional</h2>
+    </div>
+    <ul class="ref-list">
+      <li><strong>Bass, B. M., & Riggio, R. E. (2006).</strong> Transformational leadership (2nd ed.). Lawrence Erlbaum Associates. — Referensi utama teori kepemimpinan transformasional.</li>
+      <li><strong>Blank, S. (2013).</strong> Why the lean start-up changes everything. Harvard Business Review, 91(5), 63–72. — Fondasi metodologi startup modern.</li>
+      <li><strong>Doerr, J. (2018).</strong> Measure what matters: OKRs — The simple idea that drives 10x growth. Portfolio/Penguin. — Kerangka OKR untuk startup.</li>
+      <li><strong>Doran, G. T. (1981).</strong> There's a SMART way to write management's goals and objectives. Management Review, 70(11), 35–36. — Prinsip SMART KPI.</li>
+      <li><strong>Ries, E. (2011).</strong> The lean startup: How today's entrepreneurs use continuous innovation. Crown Business. — Metodologi lean untuk startup teknologi.</li>
+      <li><strong>Schwaber, K., & Sutherland, J. (2020).</strong> The Scrum Guide. Scrum.org. — Panduan resmi implementasi Agile Scrum.</li>
+      <li><strong>Hackman, J. R. (2002).</strong> Leading teams: Setting the stage for great performances. Harvard Business School Press. — Teori manajemen tim efektif.</li>
+      <li><strong>Pink, D. H. (2009).</strong> Drive: The surprising truth about what motivates us. Riverhead Books. — Teori motivasi intrinsik untuk reward system.</li>
+      <li><strong>Kim, G., Humble, J., Debois, P., & Willis, J. (2016).</strong> The DevOps handbook. IT Revolution Press. — Praktik terbaik pengembangan software startup.</li>
+      <li><strong>Kementerian Komunikasi dan Informatika RI. (2023).</strong> Laporan Ekosistem Startup Digital Indonesia 2023. Kominfo. — Konteks industri startup Indonesia.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:14px;color:#94a3b8;margin-bottom:.5rem">📄 Laporan Akademik — Kepemimpinan dan Manajemen Tim Startup</div>
+  <div>TaskMahasiswa · Makassar, Sulawesi Selatan · 2025 · Disusun untuk keperluan akademik</div>
+</footer>
+
+<script>
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
